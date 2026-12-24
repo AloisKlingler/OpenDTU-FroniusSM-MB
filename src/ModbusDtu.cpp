@@ -72,7 +72,7 @@ void ModbusDtuClass::setup()
     if (!strlen(serialconfig)) {
         char *serial = static_cast<char*>(malloc(24));
         uint16_t *hexbytes = reinterpret_cast<uint16_t *>(serial);
-        snprintf(serial,sizeof(serial),"%llx",(Configuration.get().Dtu.Serial));
+        snprintf(serial, 24, "%llx",(Configuration.get().Dtu.Serial));
         ESP_LOGI(TAG, "Modbus: init uses DTU Serial: %llx", Configuration.get().Dtu.Serial);
         ESP_LOGI(TAG, "Modbus: writing to init modbus registers %d %d %d %d %d %d", ntohs(hexbytes[0]), ntohs(hexbytes[1]), ntohs(hexbytes[2]), ntohs(hexbytes[3]), ntohs(hexbytes[4]), ntohs(hexbytes[5]));
         for (uint8_t i = 0; i < 6; i++) {
